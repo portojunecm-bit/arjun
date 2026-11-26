@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Saya</title>
+<style>
+  /* EDIT WARNA DI SINI */
+  :root { --bg:#0f1419; --card:#19212a; --text:#e6edf3; --muted:#9aa7b4; --accent:#4ade80; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font:16px/1.6 system-ui,sans-serif; }
+  main, nav, footer { max-width:880px; margin:auto; padding:0 20px; }
+  nav { display:flex; flex-wrap:wrap; gap:20px; padding-top:20px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  section { padding:56px 0; }
+  h1 { font-size:clamp(2rem,7vw,3.5rem); line-height:1.15; margin:8px 0; }
+  h2 { margin-bottom:20px; }
+  .mono { font-family:ui-monospace,monospace; color:var(--accent); }
+  .muted { color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .card { background:var(--card); padding:20px; border-radius:10px; }
+  .tags { display:flex; flex-wrap:wrap; gap:10px; list-style:none; }
+  .tags li { background:var(--card); padding:6px 14px; border-radius:20px; }
+  footer { padding-top:20px; padding-bottom:30px; }
+
+  /* TATA LETAK HORIZONTAL */
+  body { height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+  nav, footer { width:100%; flex:none; }
+  main { flex:1; min-height:0; width:100%; max-width:none; padding:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; }
+  main > section { flex:0 0 100%; overflow-y:auto; scroll-snap-align:start; display:flex; flex-direction:column; padding:24px max(20px, calc((100% - 840px) / 2)); }
+  section::before, section::after { content:""; margin:auto; }
+  section > * { flex-shrink:0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#beranda">Beranda</a>
+  <a href="#tentang">Tentang</a>
+  <a href="#skill">Skill</a>
+  <a href="#proyek">Proyek</a>
+  <a href="#kontak">Kontak</a>
+</nav>
+
+<main>
+  <!-- EDIT: nama dan peran -->
+  <section id="beranda">
+    <p class="mono">$ whoami</p>
+    <h1>Nama Anda</h1>
+    <p class="muted">Peran Anda · Kota, Negara</p>
+  </section>
+
+  <!-- EDIT: tentang -->
+  <section id="tentang">
+    <h2>Tentang Saya</h2>
+    <p>Tulis 2–3 kalimat tentang diri, minat, dan tujuan Anda.</p>
+  </section>
+
+  <!-- EDIT: tambah atau hapus <li> -->
+  <section id="skill">
+    <h2>Skill</h2>
+    <ul class="tags">
+      <li>Skill 1</li>
+      <li>Skill 2</li>
+      <li>Skill 3</li>
+    </ul>
+  </section>
+
+  <!-- EDIT: salin satu blok "card" untuk menambah proyek -->
+  <section id="proyek">
+    <h2>Proyek</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Proyek 1</h3>
+        <p class="muted">Penjelasan singkat proyek.</p>
+        <a href="https://github.com/USERNAME_ANDA">Lihat proyek →</a>
+      </div>
+      <div class="card">
+        <h3>Proyek 2</h3>
+        <p class="muted">Penjelasan singkat proyek.</p>
+        <a href="https://github.com/USERNAME_ANDA">Lihat proyek →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: kontak -->
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <p><a href="mailto:EMAIL_ANDA">Kirim email</a> · <a href="https://github.com/USERNAME_ANDA">GitHub</a></p>
+  </section>
+</main>
+
+<footer class="muted">© 2026 Nama Anda</footer>
+
+<script>
+  // Roda mouse menggeser satu halaman ke samping
+  const main = document.querySelector('main');
+  let terkunci = false;
+  main.addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const s = e.target.closest('section');
+    // Biarkan isi halaman yang panjang digulir ke bawah/atas dulu
+    if (s && (e.deltaY > 0 ? s.scrollTop + s.clientHeight < s.scrollHeight - 1 : s.scrollTop > 0)) return;
+    e.preventDefault();
+    if (terkunci) return;
+    terkunci = true;
+    main.scrollBy({ left: Math.sign(e.deltaY) * main.clientWidth, behavior: 'smooth' });
+    setTimeout(() => terkunci = false, 700);
+  }, { passive: false });
+</script>
+
+</body>
+</html>
